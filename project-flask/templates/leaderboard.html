@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}Leaderboard | DARKZONE{% endblock %}
+
+{% block content %}
+
+<section class="leaderboard">
+    <h1>🏆 LEADERBOARD</h1>
+    <p>Top players in the DARKZONE arena.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>RANK</th>
+                <th>PLAYER</th>
+                <th>BEST SCORE</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <td>
+                    {% if loop.index == 1 %}
+                        🥇
+                    {% elif loop.index == 2 %}
+                        🥈
+                    {% elif loop.index == 3 %}
+                        🥉
+                    {% else %}
+                        {{ loop.index }}
+                    {% endif %}
+                </td>
+
+                <td>{{ player.username }}</td>
+                <td>{{ player.best_score }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No scores yet. Be the first player!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

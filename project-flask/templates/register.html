@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | DARKZONE{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <h1>CREATE ACCOUNT</h1>
+    <p>Join the DARKZONE gaming arena.</p>
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username"
+               minlength="3" maxlength="20"
+               required placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" name="password"
+               minlength="8" required
+               placeholder="Enter password">
+
+        <button class="btn" type="submit">REGISTER</button>
+    </form>
+
+    <p>Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</div>
+
+{% endblock %}

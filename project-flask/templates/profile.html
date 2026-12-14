@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}Profile | DARKZONE{% endblock %}
+
+{% block content %}
+
+<section class="profile">
+    <div class="avatar">👤</div>
+
+    <h1>{{ user.username }}</h1>
+    <p>GAMER PROFILE</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ best_score }}</h2>
+            <p>BEST SCORE</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ games_played }}</h2>
+            <p>GAMES PLAYED</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('game') }}" class="btn">
+        PLAY AGAIN
+    </a>
+</section>
+
+{% endblock %}

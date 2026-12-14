@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | DARKZONE{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <h1>WELCOME BACK</h1>
+    <p>Login to enter the gaming arena.</p>
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username"
+               required placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" name="password"
+               required placeholder="Enter password">
+
+        <button class="btn" type="submit">LOGIN</button>
+    </form>
+
+    <p>New player?
+        <a href="{{ url_for('register') }}">Create account</a>
+    </p>
+</div>
+
+{% endblock %}

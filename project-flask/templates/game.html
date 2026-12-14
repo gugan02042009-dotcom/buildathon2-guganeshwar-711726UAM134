@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Neon Snake | DARKZONE{% endblock %}
+
+{% block content %}
+
+<section class="game-container">
+    <h1>🐍 NEON SNAKE</h1>
+    <p>Use your arrow keys to control the snake.</p>
+
+    <div class="score-panel">
+        <span>YOUR SCORE:</span>
+        <strong id="score">0</strong>
+    </div>
+
+    <canvas id="gameCanvas"
+            width="400"
+            height="400"></canvas>
+
+    <p id="gameStatus">Press START to play!</p>
+
+    <button id="startBtn" class="btn">
+        START GAME
+    </button>
+
+    <p class="instructions">
+        ↑ ↓ ← → : Move the snake
+        <br>
+        Eat the food and avoid hitting the walls or yourself.
+    </p>
+</section>
+
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+
+{% endblock %}
